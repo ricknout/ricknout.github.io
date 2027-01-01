@@ -29,8 +29,8 @@ translated to CSS in `styles.css`. Keep new work within it:
   default blue), light and dark by `prefers-color-scheme`. Never add another color; the lens's dots are secondary
   at low alpha (`--lens-dots`).
 - **Two text styles,** in Inter rather than Lens Launcher's Google Sans Flex: a Helvetica-like grotesk, as on
-  stefanvitasovic.dev, which inspired the type. Title (semi-bold, tracked −0.04em, 40/48) for headings, and Body
-  (medium, tracked −0.01em, 18/24) for everything else. Inter's optical size follows the font size, so titles get
+  stefanvitasovic.dev, which inspired the type. Title (semi-bold, tracked −0.03em, 40/48) for headings, and Body
+  (medium, tracked −0.005em, 18/24) for everything else. Inter's optical size follows the font size, so titles get
   its display cut. The name in the hero is the one place Title is set larger (`.display`). The name and
   section titles are lowercased in CSS, so the markup keeps their capitals for search and screen readers; the
   subtitle stays in title case. The font comes from Google Fonts with only the optical size and weight axes; it
