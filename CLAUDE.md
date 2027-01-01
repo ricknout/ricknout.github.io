@@ -12,7 +12,8 @@ those URLs working.
 - For anything that could affect loading, run Lighthouse as the skill describes. Every category is at 100 on
   mobile; keep it there.
 - `npx html-validate index.html */privacy/index.html` must pass. CI (`.github/workflows/check.yml`) runs it and checks links with lychee.
-  LinkedIn and X refuse automated requests, so they're excluded from the link check.
+  LinkedIn and X refuse automated requests, so they're excluded from the link check, as is ricknout.dev itself:
+  its canonical and Open Graph links name the live site, where a new page doesn't exist until it merges.
 
 ## Conventions
 
