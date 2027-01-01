@@ -28,10 +28,12 @@ translated to CSS in `styles.css`. Keep new work within it:
 - **Three colors:** `--background`, `--primary` and `--secondary`, Lens Launcher's fallback palette (Android's
   default blue), light and dark by `prefers-color-scheme`. Never add another color; the lens's dots are secondary
   at low alpha (`--lens-dots`).
-- **Two text styles:** Title (Google Sans Flex semi-bold, 112% width, 40/48) for headings, and Body (18/24) for
-  everything else. The name in the hero is the one place Title is set larger (`.display`). The font comes from
-  Google Fonts with only the width and weight axes, which keeps the Latin file at about 118 KB; it loads without
-  blocking the first paint.
+- **Two text styles,** in Inter rather than Lens Launcher's Google Sans Flex: a Helvetica-like grotesk, as on
+  stefanvitasovic.dev, which inspired the type. Title (medium, tracked −0.04em, 40/48) for headings, and Body
+  (regular, tracked −0.01em, 18/24) for everything else. Inter's optical size follows the font size, so titles get
+  its display cut. The name in the hero is the one place Title is set larger (`.display`). The name and subtitle
+  are lowercased in CSS, not in the markup, so search and screen readers keep the capitals. The font comes from
+  Google Fonts with only the optical size and weight axes; it loads without blocking the first paint.
 - **8px grid.** The page margin is 24px (48px from 720px wide), rows have 16px vertical padding, groups 40px above.
 - **No containers** except pills. Pills are filled in secondary (profiles and Google Play), the logos' color, or
   stroked 2px in secondary (the email wave and app repos), never both; a stroked pill is backed with the page's

@@ -53,7 +53,7 @@ for (const [name, viewport, colorScheme, reducedMotion] of cases) {
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${out}/${name}_top.png` });
     await page.screenshot({ path: `${out}/${name}_full.png`, fullPage: true });
-    const font = await page.evaluate(() => document.fonts.check('600 40px "Google Sans Flex"'));
+    const font = await page.evaluate(() => document.fonts.check('500 40px "Inter"'));
     console.log(`${name}: font ${font ? "loaded" : "MISSING"}, errors: ${errors.join(" | ") || "none"}`);
     await context.close();
 }

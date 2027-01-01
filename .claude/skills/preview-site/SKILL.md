@@ -19,7 +19,7 @@ node <repo>/.claude/skills/preview-site/scripts/shot.mjs <repo> <scratch>/site
 
 It writes `<case>_top.png` (the first screen) and `<case>_full.png` (the whole page) for phone (390px) and desktop
 (1440px) in light and dark, plus phone with reduced motion, and prints each case's console errors and whether
-Google Sans Flex loaded. Open the PNGs and look at them. In `_full` shots the lens covers only the first screen:
+Inter loaded. Open the PNGs and look at them. In `_full` shots the lens covers only the first screen:
 its canvas is fixed to the viewport, which a full-page capture doesn't scroll.
 
 ## Lighthouse

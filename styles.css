@@ -1,6 +1,7 @@
 /*
- * Lens Launcher's settings design system, on the web. See CLAUDE.md before adding anything.
- * Three colors, two text styles (Title and Body), an 8px grid, no containers but pills, 2px strokes.
+ * Lens Launcher's settings design system, on the web, set in Inter rather than Google Sans Flex. See CLAUDE.md
+ * before adding anything. Three colors, two text styles (Title and Body), an 8px grid, no containers but pills,
+ * 2px strokes.
  */
 
 :root {
@@ -43,8 +44,11 @@
 html {
     background: var(--background);
     color: var(--primary);
-    /* Body: 18/24. */
-    font: 400 18px/24px "Google Sans Flex", system-ui, sans-serif;
+    /* Body: Inter 18/24, tracked a touch tight. Inter picks its optical size from the font size, so titles get
+       its display cut. */
+    font: 400 18px/24px "Inter", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     text-size-adjust: 100%;
 }
@@ -81,12 +85,11 @@ ul {
     line-height: inherit;
 }
 
-/* Title: Google Sans Flex semi-bold, slightly expanded, 40/48. The name is the one place it's set larger. */
+/* Title: Inter medium at its display size, tracked tight, 40/48. The name is the one place it's set larger. */
 .title,
 .display {
-    font-weight: 600;
-    font-stretch: 112%;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.04em;
 }
 
 .title {
@@ -108,6 +111,12 @@ p {
 
 .subtitle {
     margin-top: 8px;
+}
+
+/* The name and subtitle are set in lowercase. The markup keeps their capitals for search and screen readers. */
+.display,
+.subtitle {
+    text-transform: lowercase;
 }
 
 a {
