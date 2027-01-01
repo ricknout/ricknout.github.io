@@ -7,7 +7,7 @@
 
 const DOT_SIZE = 12; // A dot at rest, in CSS pixels.
 const SPACING = 4; // How many dot widths apart the dots sit.
-const MAGNIFICATION = 3; // Lens Launcher's strongest bubble magnification.
+const MAGNIFICATION = 2.5; // Lens Launcher's default bubble magnification.
 const MAX_RADIUS = 320; // The bubble's radius on a large screen, in CSS pixels.
 const RADIUS_SHARE = 0.6; // On a small screen, the radius as a share of its shorter side.
 const SCALE = 2; // Dots near the middle grow this much more, fading to none at the rim.

@@ -46,7 +46,7 @@ translated to CSS in `styles.css`. Keep new work within it:
   `fullGridCount` from `core/lens/.../LensCalculator.kt`, and `LensLayout.polarLayout` as `LensEngine` drives it
   (magnification grows from 1 with progress). Don't change the math here; port changes from there.
 - Lens Launcher's bubble, stronger than its defaults so it reads behind the page, over the Pro screen's backdrop dots (`settings/pro/LensBackdrop.kt`): 12px dots
-  four widths apart, magnification 3 (Lens Launcher's strongest), scale 2, and a radius of 320px, or 60% of a
+  four widths apart, magnification 2.5 (Lens Launcher's default), scale 2, and a radius of 320px, or 60% of a
   smaller screen's shorter side, drifting on a 40s figure-of-eight path when idle.
 - It follows the pointer (mouse, pen or finger) with Lens Launcher's low-bouncy spring, grows in on load with the
   medium-bouncy one, and returns to its path 3s after the pointer stops or leaves.
