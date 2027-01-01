@@ -7,9 +7,10 @@
 
 const DOT_SIZE = 12; // A dot at rest, in CSS pixels.
 const SPACING = 4; // How many dot widths apart the dots sit.
-const MAGNIFICATION = 2.5; // Lens Launcher's default bubble magnification.
-const RADIUS = DOT_SIZE * (300 / 18); // Lens Launcher's default bubble radius, 300dp for 18dp icons, in dots.
-const SCALE = 1; // Lens Launcher's default scale: the bubble alone enlarges the dots.
+const MAGNIFICATION = 3; // Lens Launcher's strongest bubble magnification.
+const MAX_RADIUS = 320; // The bubble's radius on a large screen, in CSS pixels.
+const RADIUS_SHARE = 0.6; // On a small screen, the radius as a share of its shorter side.
+const SCALE = 2; // Dots near the middle grow this much more, fading to none at the rim.
 const MIN_SCALE = 1;
 const PERIOD_MS = 40_000; // One loop of the idle path.
 const STILL_PHASE = 0.2; // Where the lens rests when motion is reduced.
@@ -42,6 +43,8 @@ function calculateGrid(width, height, count, itemSize) {
         rows = Math.ceil(count / columns);
     }
     return {
+        width,
+        height,
         count,
         columns,
         rows,
@@ -95,7 +98,7 @@ function polarMagnification(distance, radius, magnification) {
 function drawLens(context, grid, touchX, touchY, progress, color) {
     const magnification = 1 + (MAGNIFICATION - 1) * progress;
     const maxScale = MIN_SCALE + (SCALE - MIN_SCALE) * progress;
-    const radius = RADIUS;
+    const radius = Math.min(MAX_RADIUS, RADIUS_SHARE * Math.min(grid.width, grid.height));
     context.fillStyle = color;
     context.beginPath();
     let index = 0;

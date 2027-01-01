@@ -195,11 +195,11 @@ section {
     color: var(--secondary);
 }
 
-/* The logos are masks, so they take the primary color. */
+/* The logos are masks, so they take the secondary color, as the subtitle does. */
 .logo {
     display: block;
     height: 32px;
-    background: var(--primary);
+    background: var(--secondary);
     mask: var(--logo) no-repeat center / contain;
     -webkit-mask: var(--logo) no-repeat center / contain;
     transition: transform 200ms var(--ease);
@@ -212,6 +212,8 @@ a.logo:active {
 .thrif {
     --logo: url(images/thrif.svg);
     aspect-ratio: 1200 / 281;
+    /* The wordmark is heavier than the others, so it's set smaller to sit level with them. */
+    height: 24px;
 }
 
 .google {
