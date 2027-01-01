@@ -246,6 +246,8 @@ a.logo:active {
 .luno {
     --logo: url(images/luno.svg);
     aspect-ratio: 13130 / 3230;
+    /* Its wordmark is all capitals, so it's set smaller to look the same size as the others. */
+    height: 24px;
 }
 
 /* --- Apps: rows on the background, like Lens Launcher's settings. --- */
