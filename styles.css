@@ -113,6 +113,11 @@ p {
     margin-top: 8px;
 }
 
+/* The name is set in lowercase. The markup keeps its capitals for search and screen readers. */
+.display {
+    text-transform: lowercase;
+}
+
 a {
     color: inherit;
 }
