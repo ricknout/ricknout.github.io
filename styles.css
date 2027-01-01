@@ -130,7 +130,7 @@ a {
     background: var(--secondary);
 }
 
-/* --- Pills: filled in primary, or stroked in secondary, never both. --- */
+/* --- Pills: filled or stroked in secondary, never both. --- */
 
 .pills {
     display: flex;
@@ -155,7 +155,7 @@ a {
 .pill.filled {
     padding: 0 24px;
     border: 0;
-    background: var(--primary);
+    background: var(--secondary);
     color: var(--background);
 }
 
@@ -166,13 +166,13 @@ a {
     font-size: 24px;
 }
 
-/* Hover moves a pill between the two colors: a stroke from secondary to primary, a fill from primary to secondary. */
+/* Hover darkens a pill to primary, its fill or its stroke, from secondary. */
 .pill:hover {
     border-color: var(--primary);
 }
 
 .pill.filled:hover {
-    background: var(--secondary);
+    background: var(--primary);
 }
 
 .pill:active {
@@ -241,6 +241,12 @@ a.logo:active {
 .godaddy {
     --logo: url(images/godaddy.svg);
     aspect-ratio: 244 / 50;
+}
+
+/* Luno publishes its logo only as a PNG, so this mask is one: its paler rings are paler in the mask too. */
+.luno {
+    --logo: url(images/luno.png);
+    aspect-ratio: 411 / 128;
 }
 
 /* --- Apps: rows on the background, like Lens Launcher's settings. --- */
