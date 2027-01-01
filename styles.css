@@ -1,15 +1,19 @@
 /*
- * Lens Launcher's settings design system, on the web, set in Inter rather than Google Sans Flex. See CLAUDE.md
+ * Lens Launcher's settings design system, on the web, in Inter as the app is. See CLAUDE.md
  * before adding anything. Three colors, two text styles (Title and Body), an 8px grid, no containers but pills,
  * 2px strokes.
  */
 
 :root {
-    /* Lens Launcher's fallback palette: Android's default blue, with no wallpaper colors. */
-    --background: #FCFCFF;
-    --primary: #001E2C;
-    --secondary: #00668B;
-    --lens-dots: rgb(0 102 139 / 0.07);
+    /*
+     * The colors Lens Launcher shows in its Play screenshots: Android's system palette (accent1 and neutral1) on the
+     * store emulators, whose wallpaper gives a periwinkle blue, at the tones Lens Launcher's theme takes from it. The
+     * dark tones come from the same palette (hue 268.9, chroma 36; neutral chroma 6), since the screenshots are light.
+     */
+    --background: #FEFBFF;
+    --primary: #001945;
+    --secondary: #475D92;
+    --lens-dots: rgb(71 93 146 / 0.07);
 
     --margin: 24px;
     --gap: 16px;
@@ -23,10 +27,10 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #191C1E;
-        --primary: #C1E8FF;
-        --secondary: #4BB6E8;
-        --lens-dots: rgb(75 182 232 / 0.08);
+        --background: #1A1B20;
+        --primary: #D9E2FF;
+        --secondary: #94AAE4;
+        --lens-dots: rgb(148 170 228 / 0.08);
         --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.3);
     }
 }

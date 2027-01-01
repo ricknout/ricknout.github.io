@@ -25,10 +25,12 @@ Nick Rout's personal site: one static page, served by GitHub Pages from the `mas
 The page follows Lens Launcher's settings design system (`lens-launcher/CLAUDE.md`, "Settings design system"),
 translated to CSS in `styles.css`. Keep new work within it:
 
-- **Three colors:** `--background`, `--primary` and `--secondary`, Lens Launcher's fallback palette (Android's
-  default blue), light and dark by `prefers-color-scheme`. Never add another color; the lens's dots are secondary
+- **Three colors:** `--background`, `--primary` and `--secondary`, the colors in Lens Launcher's Play
+  screenshots (the store emulators' system palette, not Lens Launcher's own fallback), light and dark by
+  `prefers-color-scheme`. The dark tones are derived from that palette, as `styles.css` notes. If the screenshots'
+  colors change, sample them again and match. Never add another color; the lens's dots are secondary
   at low alpha (`--lens-dots`).
-- **Two text styles,** in Inter rather than Lens Launcher's Google Sans Flex: a Helvetica-like grotesk, as on
+- **Two text styles,** in Inter, as in Lens Launcher and ShortStories: a Helvetica-like grotesk, as on
   stefanvitasovic.dev, which inspired the type. Title (semi-bold, tracked −0.02em, 40/48) for headings, and Body
   (medium, tracked −0.01em, 18/24) for everything else. Inter's optical size follows the font size, so titles get
   its display cut. The name in the hero is the one place Title is set larger (`.display`). The name and
