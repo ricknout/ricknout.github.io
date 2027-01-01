@@ -47,7 +47,7 @@ html {
     /* Body: Inter medium 18/24, tracked a touch tight. Inter picks its optical size from the font size, so titles get
        its display cut. */
     font: 500 18px/24px "Inter", system-ui, sans-serif;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     text-size-adjust: 100%;
@@ -89,7 +89,7 @@ ul {
 .title,
 .display {
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
 }
 
 .title {
