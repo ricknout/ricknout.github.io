@@ -1,0 +1,33 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Validate HTML and check links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate HTML
+        run: npx --yes html-validate index.html
+
+      # LinkedIn and X refuse automated requests, so they're left out rather than failing every run.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --exclude 'linkedin\.com'
+            --exclude 'x\.com'
+            --exclude 'fonts\.(googleapis|gstatic)\.com'
+            index.html
+          fail: true

@@ -1,9 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>Artboard</title>
-    <g id="Artboard" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" font-family="AppleColorEmoji, Apple Color Emoji" font-size="24" font-weight="normal">
-        <text id="👋" fill="#0000FF">
-            <tspan x="4" y="24">👋</tspan>
-        </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <style>
+        circle { fill: #001E2C; } .dot { fill: #FCFCFF; }
+        @media (prefers-color-scheme: dark) { circle { fill: #C1E8FF; } .dot { fill: #191C1E; } }
+    </style>
+    <circle cx="16" cy="16" r="16"/>
+    <g class="dot">
+        <rect x="6.5" y="6.5" width="3" height="3" rx="1.5"/><rect x="14.5" y="5.5" width="3" height="3" rx="1.5"/><rect x="22.5" y="6.5" width="3" height="3" rx="1.5"/>
+        <rect x="5.5" y="14.5" width="3" height="3" rx="1.5"/><rect x="12" y="12" width="8" height="8" rx="4"/><rect x="23.5" y="14.5" width="3" height="3" rx="1.5"/>
+        <rect x="6.5" y="22.5" width="3" height="3" rx="1.5"/><rect x="14.5" y="23.5" width="3" height="3" rx="1.5"/><rect x="22.5" y="22.5" width="3" height="3" rx="1.5"/>
     </g>
 </svg>

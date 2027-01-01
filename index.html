@@ -1,47 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>nick rout</title>
-        <meta name="description" content="nick rout - software engineer + ux/ui designer">
-        <!-- Add to homescreen for Chrome on Android -->
-        <meta name="mobile-web-app-capable" content="yes">
-        <!-- Chrome theme color -->
-        <meta name="theme-color" content="#0000FF">
-        <!-- Add to homescreen for Safari on iOS -->
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-status-bar-style" content="default">
-        <meta name="apple-mobile-web-app-title" content="nick rout">
-        <!-- Tile icon for Win8 (tile color) -->
-        <meta name="msapplication-TileColor" content="#0000FF">
-        <link rel="shortcut icon" href="images/favicon.svg">
-        <link rel="stylesheet" href="styles.css">
+        <title>Nick Rout</title>
+        <meta name="description" content="Nick Rout: founder and digital product builder. Founder of Thrif, with experience at Google and GoDaddy, and the maker of Lens Launcher and Rugby Ranker.">
+        <meta name="theme-color" content="#FCFCFF" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#191C1E" media="(prefers-color-scheme: dark)">
+        <meta name="color-scheme" content="light dark">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://ricknout.dev/">
+        <meta property="og:title" content="Nick Rout">
+        <meta property="og:description" content="Founder &amp; Digital Product Builder">
+        <meta property="og:image" content="https://ricknout.dev/images/nick-960.jpg">
+        <meta property="og:image:width" content="960">
+        <meta property="og:image:height" content="960">
+        <meta property="og:image:alt" content="Nick Rout, smiling">
+        <meta name="twitter:card" content="summary">
+        <link rel="canonical" href="https://ricknout.dev/">
+        <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+        <!-- The font loads without holding up the first paint; text shows in the system font until it arrives. -->
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@100..125,400..600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght@100..125,400..600&amp;display=swap"></noscript>
+        <link rel="stylesheet" href="styles.css">
+        <script>document.documentElement.classList.add("js");</script>
+        <script type="module">
+            import { startLens } from "./lens.js";
+            startLens(document.querySelector(".lens"));
+            // Sections rise into place as they scroll into view, each item a beat after the one before.
+            const reveal = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add("shown");
+                    reveal.unobserve(entry.target);
+                }
+            }, { rootMargin: "0px 0px -10% 0px" });
+            for (const group of document.querySelectorAll("[data-reveal]")) {
+                [...group.children].forEach((child, index) => child.style.setProperty("--index", index));
+                reveal.observe(group);
+            }
+        </script>
     </head>
     <body>
-        <div class="heading">
-            nick rout
-        </div>
-        <div class="subheading">
-            • founder<br>• software engineer<br>• ux/ui designer
-        </div>
-        <div class="subheading">
-            say 👋 via <a href="https://linkedin.com/in/ricknout" target="_blank">LinkedIn</a>, <a href="https://x.com/ricknout" target="_blank">X</a>, <a href="https://bsky.app/profile/ricknout.bsky.social" target="_blank">Bluesky</a>, or <a href="mailto:nick@thrif.store?subject=👋" target="_blank">email</a>
-        </div>
-        <div class='companies'>
-            <div class='company'>
-                <a href="https://www.thrif.store" target="_blank" class="thrif"></a>
-            </div>
-            <div class='company'>
-                <div class="google" />
-            </div>
-            <div class='company'>
-                <div class="godaddy" />
-            </div>
-        </div>
+        <canvas class="lens" aria-hidden="true"></canvas>
+        <main>
+            <header class="hero">
+                <img class="photo" src="images/nick-320.jpg" srcset="images/nick-320.jpg 320w, images/nick-480.jpg 480w, images/nick-960.jpg 960w" fetchpriority="high" sizes="160px" width="160" height="160" alt="Nick Rout">
+                <h1 class="display">Nick Rout</h1>
+                <p class="subtitle">Founder &amp; Digital Product Builder</p>
+                <nav class="pills" aria-label="Elsewhere">
+                    <a class="pill filled" href="mailto:nick@thrif.store?subject=👋">Say hi</a>
+                    <a class="pill" href="https://github.com/ricknout" target="_blank" rel="noopener">GitHub</a>
+                    <a class="pill" href="https://linkedin.com/in/ricknout" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="pill" href="https://x.com/ricknout" target="_blank" rel="noopener">X</a>
+                </nav>
+            </header>
+
+            <section aria-labelledby="work" data-reveal>
+                <h2 id="work" class="title">Work</h2>
+                <ul class="companies">
+                    <li>
+                        <a href="https://www.thrif.store" target="_blank" rel="noopener" class="logo thrif" aria-label="Thrif"></a>
+                        <span>Founder</span>
+                    </li>
+                    <li><span class="logo google" role="img" aria-label="Google"></span></li>
+                    <li><span class="logo godaddy" role="img" aria-label="GoDaddy"></span></li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="apps" data-reveal>
+                <h2 id="apps" class="title">Apps</h2>
+                <article class="app">
+                    <img class="icon" src="images/apps/lens-launcher.svg" width="56" height="56" alt="">
+                    <div>
+                        <h3>Lens Launcher</h3>
+                        <p>Every app on one grid, with a fisheye lens to zoom, pan and launch. The one behind this page.</p>
+                        <div class="pills">
+                            <a class="pill" href="https://play.google.com/store/apps/details?id=nickrout.lenslauncher" target="_blank" rel="noopener">Google Play</a>
+                            <a class="pill" href="https://github.com/ricknout/lens-launcher" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="app">
+                    <img class="icon" src="images/apps/rugby-ranker.svg" width="56" height="56" alt="">
+                    <div>
+                        <h3>Rugby Ranker</h3>
+                        <p>The World Rugby rankings, with predictions, live scores, fixtures and results.</p>
+                        <div class="pills">
+                            <a class="pill" href="https://play.google.com/store/apps/details?id=com.ricknout.rugbyranker" target="_blank" rel="noopener">Google Play</a>
+                            <a class="pill" href="https://github.com/ricknout/rugby-ranker" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+        <footer>
+            <p>Made in Cape Town 🇿🇦</p>
+        </footer>
     </body>
 </html>
