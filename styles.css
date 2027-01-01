@@ -113,12 +113,6 @@ p {
     margin-top: 8px;
 }
 
-/* The name and subtitle are set in lowercase. The markup keeps their capitals for search and screen readers. */
-.display,
-.subtitle {
-    text-transform: lowercase;
-}
-
 a {
     color: inherit;
 }

@@ -32,8 +32,8 @@ translated to CSS in `styles.css`. Keep new work within it:
   stefanvitasovic.dev, which inspired the type. Title (medium, tracked −0.04em, 40/48) for headings, and Body
   (regular, tracked −0.01em, 18/24) for everything else. Inter's optical size follows the font size, so titles get
   its display cut. The name in the hero is the one place Title is set larger (`.display`). The name and subtitle
-  are lowercased in CSS, not in the markup, so search and screen readers keep the capitals. The font comes from
-  Google Fonts with only the optical size and weight axes; it loads without blocking the first paint.
+  are in title case, never lowercase. The font comes from Google Fonts with only the optical size and weight
+  axes; it loads without blocking the first paint.
 - **8px grid.** The page margin is 24px (48px from 720px wide), rows have 16px vertical padding, groups 40px above.
 - **No containers** except pills. Pills are filled in secondary (profiles and Google Play), the logos' color, or
   stroked 2px in secondary (the email wave and app repos), never both; a stroked pill is backed with the page's
