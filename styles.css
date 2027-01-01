@@ -243,10 +243,9 @@ a.logo:active {
     aspect-ratio: 244 / 50;
 }
 
-/* Luno publishes its logo only as a PNG, so this mask is one: its paler rings are paler in the mask too. */
 .luno {
-    --logo: url(images/luno.png);
-    aspect-ratio: 411 / 128;
+    --logo: url(images/luno.svg);
+    aspect-ratio: 13130 / 3230;
 }
 
 /* --- Apps: rows on the background, like Lens Launcher's settings. --- */
