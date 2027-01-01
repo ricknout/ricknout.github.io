@@ -113,8 +113,10 @@ p {
     margin-top: 8px;
 }
 
-/* The name is set in lowercase. The markup keeps its capitals for search and screen readers. */
-.display {
+/* The name and section titles are set in lowercase. The markup keeps their capitals for search and screen
+   readers. */
+.display,
+.title {
     text-transform: lowercase;
 }
 
