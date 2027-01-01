@@ -149,7 +149,7 @@ a {
     /* The page's own color, so the lens's dots don't show through; it doesn't read as a fill. */
     background: var(--background);
     text-decoration: none;
-    transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+    transition: transform 200ms var(--ease), border-color 200ms var(--ease), background-color 200ms var(--ease);
 }
 
 .pill.filled {
@@ -159,8 +159,20 @@ a {
     color: var(--background);
 }
 
+/* Just the wave, a size up so it reads at a glance. Its accessible name is "Say hi". */
+.pill.wave {
+    justify-content: center;
+    padding: 0 20px;
+    font-size: 24px;
+}
+
+/* Hover moves a pill between the two colors: a stroke from secondary to primary, a fill from primary to secondary. */
 .pill:hover {
     border-color: var(--primary);
+}
+
+.pill.filled:hover {
+    background: var(--secondary);
 }
 
 .pill:active {
@@ -202,7 +214,12 @@ section {
     background: var(--secondary);
     mask: var(--logo) no-repeat center / contain;
     -webkit-mask: var(--logo) no-repeat center / contain;
-    transition: transform 200ms var(--ease);
+    transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+/* A linked logo darkens to primary on hover, as a pill's stroke does. */
+a.logo:hover {
+    background: var(--primary);
 }
 
 a.logo:active {
