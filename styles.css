@@ -317,8 +317,11 @@ a.logo:active {
     padding-bottom: 96px;
 }
 
-/* First letters' bearings, as above: the title's p, the subtitle's S and the date's E. Paragraphs start with S or W,
-   which need none. */
+/*
+ * First letters' bearings, as above: the title's p and the subtitle's S. Body lines that start with a straight stem
+ * (E, I, L, N, R) take .stem, with S .ess and with T .tee; W needs nothing. Measure a new page's first lines with
+ * ink.mjs.
+ */
 .policy .title {
     margin-left: -0.05em;
 }
@@ -328,8 +331,16 @@ a.logo:active {
     margin-left: -0.042em;
 }
 
-.policy > p.date {
+.policy .stem {
     margin-left: -0.069em;
+}
+
+.policy .ess {
+    margin-left: -0.042em;
+}
+
+.policy .tee {
+    margin-left: -0.028em;
 }
 
 .policy > p {

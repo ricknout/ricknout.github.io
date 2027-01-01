@@ -30,6 +30,7 @@ logos. After changing a title, a first letter, a size or the font, measure it (f
 
 ```bash
 node <repo>/.claude/skills/preview-site/scripts/ink.mjs <repo>
+node <repo>/.claude/skills/preview-site/scripts/ink.mjs <repo> /lens-launcher/privacy/   # a policy page
 ```
 
 Every text line should read 0.00px, give or take a quarter pixel of antialiasing; the photo and app icons read
