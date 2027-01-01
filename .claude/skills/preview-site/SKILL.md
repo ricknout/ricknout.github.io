@@ -15,6 +15,7 @@ directory, never in the repo:
 ```bash
 mkdir -p <scratch>/shot && cd <scratch>/shot && npm init -y >/dev/null && npm i playwright-core
 node <repo>/.claude/skills/preview-site/scripts/shot.mjs <repo> <scratch>/site
+node <repo>/.claude/skills/preview-site/scripts/shot.mjs <repo> <scratch>/privacy /shortstories/privacy/
 ```
 
 It writes `<case>_top.png` (the first screen) and `<case>_full.png` (the whole page) for phone (390px) and desktop
@@ -29,6 +30,7 @@ logos. After changing a title, a first letter, a size or the font, measure it (f
 
 ```bash
 node <repo>/.claude/skills/preview-site/scripts/ink.mjs <repo>
+node <repo>/.claude/skills/preview-site/scripts/ink.mjs <repo> /lens-launcher/privacy/   # a policy page
 ```
 
 Every text line should read 0.00px, give or take a quarter pixel of antialiasing; the photo and app icons read

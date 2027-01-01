@@ -18,9 +18,11 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Validate HTML
-        run: npx --yes html-validate index.html
+        run: npx --yes html-validate index.html */privacy/index.html
 
-      # LinkedIn and X refuse automated requests, so they're left out rather than failing every run.
+      # LinkedIn and X refuse automated requests, so they're left out rather than failing every run. So is the
+      # site's own address: its canonical and Open Graph links name the live site, where a page this change adds
+      # doesn't exist yet. The relative links check the change's own files.
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -29,5 +31,9 @@ jobs:
             --exclude 'linkedin\.com'
             --exclude 'x\.com'
             --exclude 'fonts\.(googleapis|gstatic)\.com'
+            --exclude '^https://ricknout\.dev/'
             index.html
+            lens-launcher/privacy/index.html
+            rugby-ranker/privacy/index.html
+            shortstories/privacy/index.html
           fail: true

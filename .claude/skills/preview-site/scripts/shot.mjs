@@ -9,7 +9,8 @@ import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";
 
 const { chromium } = createRequire(join(process.cwd(), "noop.js"))("playwright-core");
-const [site, out] = process.argv.slice(2);
+// An optional third argument is the page to open, such as /shortstories/privacy/; the home page by default.
+const [site, out, pagePath = "/"] = process.argv.slice(2);
 const types = {
     ".html": "text/html",
     ".css": "text/css",
@@ -42,7 +43,7 @@ for (const [name, viewport, colorScheme, reducedMotion] of cases) {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-    await page.goto("https://site.local/", { waitUntil: "networkidle" });
+    await page.goto(`https://site.local${pagePath}`, { waitUntil: "networkidle" });
     // Put the lens somewhere, then scroll through so every section reveals, and back to the top.
     await page.mouse.move(viewport.width * 0.7, viewport.height * 0.35);
     for (let y = 0; y < 3000; y += 400) {
