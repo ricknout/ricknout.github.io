@@ -106,7 +106,7 @@ ul {
  * Every glyph starts a little inside its box (its left side bearing), more the larger it's set, so text would sit
  * a pixel or several inside the margin that the photo, pills and logos start on. Each style is pulled left by its
  * first letter's bearing, measured in Inter at these sizes: n at display size, the titles' s, e and a, the
- * subtitle's F, the footer's C, the app names' L, R and S, and ShortStories' description's I. Change a first letter and measure again with the
+ * subtitle's F, the footer's C, and the app names' L, R and S. Change a first letter and measure again with the
  * preview-site skill's ink.mjs.
  */
 .display {
@@ -130,13 +130,9 @@ footer p {
     margin-left: -0.07em;
 }
 
-/* ShortStories' S has less bearing than L and R, and its description's I more than the others' A and W. */
+/* ShortStories' S has less bearing than L and R. */
 .app.shortstories h3 {
     margin-left: -0.042em;
-}
-
-.app.shortstories p {
-    margin-left: -0.069em;
 }
 
 .display {
