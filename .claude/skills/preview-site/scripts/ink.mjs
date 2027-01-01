@@ -1,9 +1,11 @@
 // Measures where each block's ink starts, in CSS px, against the page margin (or, in an app row, the column beside
 // its icon). Text should land at 0: its margin-left in styles.css cancels its first letter's side bearing.
 // Photos and icons read -1 from their soft shadow. Usage: node ink.mjs <repo>
-import { chromium } from "playwright-core";
+// Run from a directory where playwright-core is installed, as shot.mjs is.
+import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";
+const { chromium } = createRequire(join(process.cwd(), "noop.js"))("playwright-core");
 const site = process.argv[2];
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png" };
 const b = await chromium.launch({ channel: "chrome" });

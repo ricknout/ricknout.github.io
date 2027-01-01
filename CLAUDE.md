@@ -1,7 +1,8 @@
 # ricknout.dev
 
-Nick Rout's personal site: one static page, served by GitHub Pages from the `master` branch at ricknout.dev
-(`CNAME`). No build step, no dependencies: `index.html`, `styles.css`, `lens.js` and `images/`.
+Nick Rout's personal site, served by GitHub Pages from the `master` branch at ricknout.dev (`CNAME`). No build
+step, no dependencies: `index.html`, `styles.css`, `lens.js` and `images/`, plus ShortStories' privacy policy at
+`shortstories/privacy/index.html`, which its About screen and Play listing link to: keep that URL working.
 
 ## Verify before every commit
 
@@ -9,7 +10,7 @@ Nick Rout's personal site: one static page, served by GitHub Pages from the `mas
   PNGs. It also reports console errors and whether the font loaded.
 - For anything that could affect loading, run Lighthouse as the skill describes. Every category is at 100 on
   mobile; keep it there.
-- `npx html-validate index.html` must pass. CI (`.github/workflows/check.yml`) runs it and checks links with lychee.
+- `npx html-validate index.html shortstories/privacy/index.html` must pass. CI (`.github/workflows/check.yml`) runs it and checks links with lychee.
   LinkedIn and X refuse automated requests, so they're excluded from the link check.
 
 ## Conventions
@@ -19,6 +20,9 @@ Nick Rout's personal site: one static page, served by GitHub Pages from the `mas
 - Call apps by their full names: "Lens Launcher", "Rugby Ranker", "ShortStories".
 - Links elsewhere: email, GitHub, LinkedIn and X. No Bluesky.
 - Keep `README.md` of the `ricknout/ricknout` profile repo in step with the page's words and links.
+- An app gets a Google Play pill only while it's on Play: ShortStories has only GitHub until 2.0 is released.
+- Policy pages use `main.policy`, link with relative paths (lychee checks them as files), and state what the app
+  actually does: check its manifest and backup rules before changing one.
 
 ## Design system
 

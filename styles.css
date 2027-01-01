@@ -106,7 +106,7 @@ ul {
  * Every glyph starts a little inside its box (its left side bearing), more the larger it's set, so text would sit
  * a pixel or several inside the margin that the photo, pills and logos start on. Each style is pulled left by its
  * first letter's bearing, measured in Inter at these sizes: n at display size, the titles' s, e and a, the
- * subtitle's F, the footer's C and the app names' L and R. Change a first letter and measure again with the
+ * subtitle's F, the footer's C, the app names' L, R and S, and ShortStories' description's I. Change a first letter and measure again with the
  * preview-site skill's ink.mjs.
  */
 .display {
@@ -128,6 +128,15 @@ footer p {
 /* The app names' L and R, against the column beside the icon that their descriptions and pills start on. */
 .app h3 {
     margin-left: -0.07em;
+}
+
+/* ShortStories' S has less bearing than L and R, and its description's I more than the others' A and W. */
+.app.shortstories h3 {
+    margin-left: -0.042em;
+}
+
+.app.shortstories p {
+    margin-left: -0.069em;
 }
 
 .display {
@@ -299,6 +308,41 @@ a.logo:active {
 
 .app .pills {
     margin-top: 16px;
+}
+
+/* --- Policies (shortstories/privacy): a title, then paragraphs of body text in primary. --- */
+
+.policy {
+    padding-top: 72px;
+    padding-bottom: 96px;
+}
+
+/* First letters' bearings, as above: the title's p, the subtitle's S and the date's E. Paragraphs start with S or W,
+   which need none. */
+.policy .title {
+    margin-left: -0.05em;
+}
+
+.policy .subtitle {
+    margin-top: 0;
+    margin-left: -0.042em;
+}
+
+.policy > p.date {
+    margin-left: -0.069em;
+}
+
+.policy > p {
+    color: var(--primary);
+    margin-top: var(--gap);
+}
+
+.policy > header + p {
+    margin-top: var(--group);
+}
+
+.policy .pills {
+    margin-top: var(--group);
 }
 
 footer {

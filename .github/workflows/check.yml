@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Validate HTML
-        run: npx --yes html-validate index.html
+        run: npx --yes html-validate index.html shortstories/privacy/index.html
 
       # LinkedIn and X refuse automated requests, so they're left out rather than failing every run.
       - name: Check links
@@ -30,4 +30,5 @@ jobs:
             --exclude 'x\.com'
             --exclude 'fonts\.(googleapis|gstatic)\.com'
             index.html
+            shortstories/privacy/index.html
           fail: true
