@@ -29,12 +29,12 @@ translated to CSS in `styles.css`. Keep new work within it:
   default blue), light and dark by `prefers-color-scheme`. Never add another color; the lens's dots are secondary
   at low alpha (`--lens-dots`).
 - **Two text styles,** in Inter rather than Lens Launcher's Google Sans Flex: a Helvetica-like grotesk, as on
-  stefanvitasovic.dev, which inspired the type. Title (medium, tracked −0.04em, 40/48) for headings, and Body
-  (regular, tracked −0.01em, 18/24) for everything else. Inter's optical size follows the font size, so titles get
+  stefanvitasovic.dev, which inspired the type. Title (semi-bold, tracked −0.04em, 40/48) for headings, and Body
+  (medium, tracked −0.01em, 18/24) for everything else. Inter's optical size follows the font size, so titles get
   its display cut. The name in the hero is the one place Title is set larger (`.display`). The name and
   section titles are lowercased in CSS, so the markup keeps their capitals for search and screen readers; the
-  subtitle stays in title case. The font comes from Google Fonts with only the optical size and weight axes; it loads without blocking the
-  first paint.
+  subtitle stays in title case. The font comes from Google Fonts with only the optical size and weight axes; it
+  loads without blocking the first paint.
 - **8px grid.** The page margin is 24px (48px from 720px wide), rows have 16px vertical padding, groups 40px above.
 - **No containers** except pills. Every pill is stroked 2px in secondary, never filled, and backed with the page's
   background so the dots don't show through. On hover its stroke darkens to primary.
@@ -50,9 +50,10 @@ translated to CSS in `styles.css`. Keep new work within it:
 - A line-for-line port of Lens Launcher's bubble lens: `polarShift`, `polarMagnification`, `calculateGrid` and
   `fullGridCount` from `core/lens/.../LensCalculator.kt`, and `LensLayout.polarLayout` as `LensEngine` drives it
   (magnification grows from 1 with progress). Don't change the math here; port changes from there.
-- Lens Launcher's bubble, stronger than its defaults so it reads behind the page, over the Pro screen's backdrop dots (`settings/pro/LensBackdrop.kt`): 12px dots
-  four widths apart, magnification 2.5 (Lens Launcher's default), scale 2, and a radius of 320px, or 60% of a
-  smaller screen's shorter side, drifting on a 40s figure-of-eight path when idle.
+- Lens Launcher's bubble, stronger than its defaults so it reads behind the page, over the Pro screen's backdrop
+  dots (`settings/pro/LensBackdrop.kt`): 12px dots four widths apart, magnification 2.5 (Lens Launcher's default),
+  scale 2, and a radius of 320px, or 60% of a smaller screen's shorter side, drifting on a 40s figure-of-eight
+  path when idle.
 - It follows the pointer (mouse, pen or finger) with Lens Launcher's low-bouncy spring, grows in on load with the
   medium-bouncy one, and returns to its path 3s after the pointer stops or leaves.
 - Under `prefers-reduced-motion` it draws once, still, and doesn't animate. It stops while the tab is hidden.

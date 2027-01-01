@@ -44,9 +44,9 @@
 html {
     background: var(--background);
     color: var(--primary);
-    /* Body: Inter 18/24, tracked a touch tight. Inter picks its optical size from the font size, so titles get
+    /* Body: Inter medium 18/24, tracked a touch tight. Inter picks its optical size from the font size, so titles get
        its display cut. */
-    font: 400 18px/24px "Inter", system-ui, sans-serif;
+    font: 500 18px/24px "Inter", system-ui, sans-serif;
     letter-spacing: -0.01em;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
@@ -85,10 +85,10 @@ ul {
     line-height: inherit;
 }
 
-/* Title: Inter medium at its display size, tracked tight, 40/48. The name is the one place it's set larger. */
+/* Title: Inter semi-bold at its display size, tracked tight, 40/48. The name is the one place it's set larger. */
 .title,
 .display {
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.04em;
 }
 
