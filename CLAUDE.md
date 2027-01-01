@@ -35,9 +35,8 @@ translated to CSS in `styles.css`. Keep new work within it:
   are in title case, never lowercase. The font comes from Google Fonts with only the optical size and weight
   axes; it loads without blocking the first paint.
 - **8px grid.** The page margin is 24px (48px from 720px wide), rows have 16px vertical padding, groups 40px above.
-- **No containers** except pills. Pills are filled in secondary (profiles and Google Play), the logos' color, or
-  stroked 2px in secondary (the email wave and app repos), never both; a stroked pill is backed with the page's
-  background so the dots don't show through. On hover either darkens to primary.
+- **No containers** except pills. Every pill is stroked 2px in secondary, never filled, and backed with the page's
+  background so the dots don't show through. On hover its stroke darkens to primary.
 - **Shadows:** only the photo and app icons, Lens Launcher's soft icon shadow (`--shadow`).
 - Company logos are SVG masks filled with secondary, like the subtitle: Thrif under Startups, linked, and Google,
   GoDaddy and Luno under Experience. Luno's is the current wordmark from Wikimedia Commons (`File:Luno_logo.svg`),

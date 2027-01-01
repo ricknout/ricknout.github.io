@@ -133,7 +133,7 @@ a {
     background: var(--secondary);
 }
 
-/* --- Pills: filled or stroked in secondary, never both. --- */
+/* --- Pills: stroked 2px in secondary. --- */
 
 .pills {
     display: flex;
@@ -155,13 +155,6 @@ a {
     transition: transform 200ms var(--ease), border-color 200ms var(--ease), background-color 200ms var(--ease);
 }
 
-.pill.filled {
-    padding: 0 24px;
-    border: 0;
-    background: var(--secondary);
-    color: var(--background);
-}
-
 /* Just the wave, a size up so it reads at a glance. Its accessible name is "Say hi". */
 .pill.wave {
     justify-content: center;
@@ -169,13 +162,9 @@ a {
     font-size: 24px;
 }
 
-/* Hover darkens a pill to primary, its fill or its stroke, from secondary. */
+/* Hover darkens a pill's stroke to primary, from secondary. */
 .pill:hover {
     border-color: var(--primary);
-}
-
-.pill.filled:hover {
-    background: var(--primary);
 }
 
 .pill:active {
