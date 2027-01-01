@@ -98,6 +98,34 @@ ul {
     padding: 16px 0;
 }
 
+/*
+ * Every glyph starts a little inside its box (its left side bearing), more the larger it's set, so text would sit
+ * a pixel or several inside the margin that the photo, pills and logos start on. Each style is pulled left by its
+ * first letter's bearing, measured in Inter at these sizes: n at display size, the titles' s, e and a, the
+ * subtitle's F, the footer's C and the app names' L and R. Change a first letter and measure again with the
+ * preview-site skill's ink.mjs.
+ */
+.display {
+    margin-left: -0.054em;
+}
+
+.title {
+    margin-left: -0.031em;
+}
+
+.subtitle {
+    margin-left: -0.07em;
+}
+
+footer p {
+    margin-left: -0.042em;
+}
+
+/* The app names' L and R, against the column beside the icon that their descriptions and pills start on. */
+.app h3 {
+    margin-left: -0.07em;
+}
+
 .display {
     font-size: clamp(64px, 16vw, 120px);
     line-height: 1;

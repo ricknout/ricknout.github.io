@@ -22,6 +22,19 @@ It writes `<case>_top.png` (the first screen) and `<case>_full.png` (the whole p
 Inter loaded. Open the PNGs and look at them. In `_full` shots the lens covers only the first screen:
 its canvas is fixed to the viewport, which a full-page capture doesn't scroll.
 
+## Alignment
+
+Text is pulled left by its first letter's side bearing so its ink starts on the same edge as the photo, pills and
+logos. After changing a title, a first letter, a size or the font, measure it (from `<scratch>/shot`):
+
+```bash
+node <repo>/.claude/skills/preview-site/scripts/ink.mjs <repo>
+```
+
+Every text line should read 0.00px, give or take a quarter pixel of antialiasing; the photo and app icons read
+−1px from their shadow. If one is off, set its `margin-left` in `styles.css` to minus its offset divided by its
+font size, in em.
+
 ## Lighthouse
 
 Lighthouse needs a real server. Start one in the background, then:
