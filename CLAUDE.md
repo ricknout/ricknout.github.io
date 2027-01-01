@@ -33,8 +33,9 @@ translated to CSS in `styles.css`. Keep new work within it:
   Google Fonts with only the width and weight axes, which keeps the Latin file at about 118 KB; it loads without
   blocking the first paint.
 - **8px grid.** The page margin is 24px (48px from 720px wide), rows have 16px vertical padding, groups 40px above.
-- **No containers** except pills. Pills are filled in primary (the one main action) or stroked 2px in secondary,
-  never both; a stroked pill is backed with the page's background so the dots don't show through.
+- **No containers** except pills. Pills are filled in primary (profiles and Google Play) or stroked 2px in
+  secondary (the email wave and app repos), never both; a stroked pill is backed with the page's background so the
+  dots don't show through. On hover a fill turns secondary and a stroke turns primary.
 - **Shadows:** only the photo and app icons, Lens Launcher's soft icon shadow (`--shadow`).
 - Company logos are SVG masks filled with secondary, like the subtitle: Thrif under Startups, linked, and Google and GoDaddy under
   Experience. The favicon is the photo in a circle (`images/favicon.png`, 96px). App icons in `images/apps/` are SVGs converted from each app's
