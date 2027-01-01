@@ -1,9 +1,9 @@
 # ricknout.dev
 
-Nick Rout's personal site: founder & digital product builder.
+Nick Rout's personal site: Founder & Digital Product Builder.
 
 One static page on GitHub Pages, with no build step. Behind it, [Lens Launcher](https://github.com/ricknout/lens-launcher)'s
-fisheye lens, ported to JavaScript, follows your pointer over a grid of dots.
+bubble lens, ported to JavaScript, follows your pointer over a grid of dots.
 
 ## Develop
 

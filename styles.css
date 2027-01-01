@@ -117,11 +117,9 @@ a {
 /* --- Hero --- */
 
 .hero {
-    min-height: 100svh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 80px 0 var(--group);
+    padding: 96px 0 0;
 }
 
 .photo {
@@ -175,7 +173,7 @@ a {
     outline-offset: 4px;
 }
 
-/* --- Work --- */
+/* --- Startups and experience --- */
 
 section {
     padding-top: var(--group);
@@ -213,7 +211,7 @@ a.logo:active {
 
 .thrif {
     --logo: url(images/thrif.svg);
-    aspect-ratio: 133 / 50;
+    aspect-ratio: 1200 / 281;
 }
 
 .google {

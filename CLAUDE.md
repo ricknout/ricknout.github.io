@@ -36,16 +36,18 @@ translated to CSS in `styles.css`. Keep new work within it:
 - **No containers** except pills. Pills are filled in primary (the one main action) or stroked 2px in secondary,
   never both; a stroked pill is backed with the page's background so the dots don't show through.
 - **Shadows:** only the photo and app icons, Lens Launcher's soft icon shadow (`--shadow`).
-- Company logos are SVG masks filled with primary. App icons in `images/apps/` are SVGs converted from each app's
+- Company logos are SVG masks filled with primary: Thrif under Startups, linked, and Google and GoDaddy under
+  Experience. The favicon is the photo in a circle (`images/favicon.png`, 96px). App icons in `images/apps/` are SVGs converted from each app's
   adaptive icon vectors, in a circle.
 
 ## The lens (`lens.js`)
 
-- A line-for-line port of Lens Launcher's full-screen lens: `shiftPoint`, `scalePoint`, `calculateGrid`,
-  `fullGridCount` and `distortionForProgress` from `core/lens/.../LensCalculator.kt`, and the full-screen branch of
-  `LensLayout.compute` as `LensEngine` drives it. Don't change the math here; port changes from there.
-- It's the Pro screen's backdrop (`settings/pro/LensBackdrop.kt`) on the web: 12px dots four widths apart, scale 3,
-  distortion 2.5, a 40s figure-of-eight path when idle.
+- A line-for-line port of Lens Launcher's bubble lens: `polarShift`, `polarMagnification`, `calculateGrid` and
+  `fullGridCount` from `core/lens/.../LensCalculator.kt`, and `LensLayout.polarLayout` as `LensEngine` drives it
+  (magnification grows from 1 with progress). Don't change the math here; port changes from there.
+- Lens Launcher's bubble defaults, over the Pro screen's backdrop dots (`settings/pro/LensBackdrop.kt`): 12px dots
+  four widths apart, magnification 2.5, scale 1, and a radius of 300dp for 18dp icons (200px for the dots), drifting
+  on a 40s figure-of-eight path when idle.
 - It follows the pointer (mouse, pen or finger) with Lens Launcher's low-bouncy spring, grows in on load with the
   medium-bouncy one, and returns to its path 3s after the pointer stops or leaves.
 - Under `prefers-reduced-motion` it draws once, still, and doesn't animate. It stops while the tab is hidden.

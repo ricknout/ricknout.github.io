@@ -1,14 +1,15 @@
-// Lens Launcher's full-screen fisheye lens, drawn over a grid of dots behind the page.
+// Lens Launcher's bubble lens, drawn over a grid of dots behind the page.
 //
 // The math is a line-for-line port of Lens Launcher's pure Kotlin lens (github.com/ricknout/lens-launcher,
-// core/lens: LensCalculator and LensLayout), after Sarkar & Brown's "Graphical Fisheye Views" (1993). Keep it in
-// step with those files rather than changing it here. The look follows the Pro screen's backdrop
-// (settings/pro/LensBackdrop.kt): faint dots, magnified as well as spread, drifting on a figure of eight.
+// core/lens: LensCalculator's polarShift and polarMagnification, and LensLayout's polarLayout), after Sarkar &
+// Brown's "Graphical Fisheye Views" (1993). Keep it in step with those files rather than changing it here. The dots
+// and their figure-of-eight drift follow the Pro screen's backdrop (settings/pro/LensBackdrop.kt).
 
 const DOT_SIZE = 12; // A dot at rest, in CSS pixels.
 const SPACING = 4; // How many dot widths apart the dots sit.
-const DISTORTION = 2.5; // Lens Launcher's default distortion.
-const SCALE = 3; // The backdrop's scale, so the lens reads from across the page.
+const MAGNIFICATION = 2.5; // Lens Launcher's default bubble magnification.
+const RADIUS = DOT_SIZE * (300 / 18); // Lens Launcher's default bubble radius, 300dp for 18dp icons, in dots.
+const SCALE = 1; // Lens Launcher's default scale: the bubble alone enlarges the dots.
 const MIN_SCALE = 1;
 const PERIOD_MS = 40_000; // One loop of the idle path.
 const STILL_PHASE = 0.2; // Where the lens rests when motion is reduced.
@@ -63,37 +64,38 @@ function fullGridCount(width, height, target) {
     return target;
 }
 
-function shiftPoint(lens, item, boundary, multiplier, distortion) {
-    if (lens < 0) return item;
-    const a = Math.abs(lens - item);
-    const b = Math.max(lens, boundary - lens);
-    const x = a / b;
-    const d = multiplier * distortion;
-    const y = ((1 + d) * x) / (1 + d * x);
-    return lens >= item ? lens - b * y : lens + b * y;
+const HALF_DIAGONAL = 0.7071068; // Half a square's diagonal over its side.
+const DEEPEST_SQUEEZE = 2 / 3; // Where, as a share of the radius, the bubble squeezes most.
+
+/** Sarkar & Brown's polar transformation, bounded to [radius]: where the point [x], [y] moves. */
+function polarShift(focusX, focusY, x, y, radius, magnification) {
+    const vx = x - focusX;
+    const vy = y - focusY;
+    const r = Math.sqrt(vx * vx + vy * vy);
+    if (r === 0 || r >= radius || magnification === 1) return [x, y];
+    const t = r / radius;
+    const h = magnification * t + (2 - 2 * magnification) * t * t + (magnification - 1) * t * t * t;
+    const k = (radius * h) / r;
+    return [focusX + vx * k, focusY + vy * k];
 }
 
-function scalePoint(lens, item, size, boundary, multiplier, distortion, scale) {
-    if (lens < 0) return size;
-    const d = MIN_SCALE + (scale - MIN_SCALE) * multiplier;
-    const edge = lens >= item ? item - d * (size / 2) : item + d * (size / 2);
-    return shiftPoint(lens, edge, boundary, multiplier, distortion);
+/** How much [polarShift] enlarges a small square at [distance] from the focus. */
+function polarMagnification(distance, radius, magnification) {
+    if (distance >= radius) return 1;
+    const t = distance / radius;
+    const m = magnification;
+    const outward = m - 4 * (m - 1) * t + 3 * (m - 1) * t * t;
+    if (t === 0) return m;
+    const around = m + (2 - 2 * m) * t + (m - 1) * t * t;
+    return Math.min(outward, around);
 }
 
-function distortionForProgress(progress, distortion) {
-    if (progress <= 0 || distortion <= 0) return 0;
-    const full = Math.sqrt(1 + distortion);
-    const shift = Math.min((progress * (full - 1)) / (full + 1), 0.99);
-    const root = (1 + shift) / (1 - shift);
-    return root * root - 1;
-}
+// --- LensLayout, the bubble branch (polarLayout), through LensEngine's progress ---
 
-// --- LensLayout, the full-screen branch, through LensEngine's progress ---
-
-function drawLens(context, grid, width, height, touchX, touchY, progress, color) {
-    const distortion = distortionForProgress(progress, DISTORTION);
-    const scale = MIN_SCALE + (SCALE - MIN_SCALE) * progress;
-    const shown = progress > 0;
+function drawLens(context, grid, touchX, touchY, progress, color) {
+    const magnification = 1 + (MAGNIFICATION - 1) * progress;
+    const maxScale = MIN_SCALE + (SCALE - MIN_SCALE) * progress;
+    const radius = RADIUS;
     context.fillStyle = color;
     context.beginPath();
     let index = 0;
@@ -101,15 +103,29 @@ function drawLens(context, grid, width, height, touchX, touchY, progress, color)
         for (let column = 0; column < grid.columns && index < grid.count; column++, index++) {
             let x = (column + 1) * grid.spacingHorizontal + column * grid.itemSize + grid.itemSize / 2;
             let y = (row + 1) * grid.spacingVertical + row * grid.itemSize + grid.itemSize / 2;
-            let size = grid.itemSize;
-            if (shown) {
-                const shiftedX = shiftPoint(touchX, x, width, 1, distortion);
-                const shiftedY = shiftPoint(touchY, y, height, 1, distortion);
-                const scaledX = scalePoint(touchX, x, size, width, 1, distortion, scale);
-                const scaledY = scalePoint(touchY, y, size, height, 1, distortion, scale);
-                size = 2 * Math.min(Math.abs(scaledX - shiftedX), Math.abs(scaledY - shiftedY));
-                x = shiftedX;
-                y = shiftedY;
+            const width = grid.itemSize;
+            let size = width;
+            if (magnification > 1) {
+                const dx = x - touchX;
+                const dy = y - touchY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const fade = distance < radius ? (1 - distance / radius) ** 2 : 0;
+                const scale = MIN_SCALE + (maxScale - MIN_SCALE) * fade;
+                const reach = scale * width * HALF_DIAGONAL;
+                [x, y] = polarShift(touchX, touchY, x, y, radius, magnification);
+                if (distance - reach < radius) {
+                    const near = Math.max(distance - reach, 0);
+                    const far = distance + reach;
+                    const deepest = radius * DEEPEST_SQUEEZE;
+                    let least = Math.min(
+                        polarMagnification(near, radius, magnification),
+                        polarMagnification(far, radius, magnification),
+                    );
+                    if (deepest >= near && deepest <= far) {
+                        least = Math.min(least, polarMagnification(deepest, radius, magnification));
+                    }
+                    size = width * scale * least;
+                }
             }
             context.moveTo(x + size / 2, y);
             context.arc(x, y, size / 2, 0, Math.PI * 2);
@@ -169,7 +185,7 @@ export function startLens(canvas) {
 
     const draw = (x, y, p) => {
         context.clearRect(0, 0, width, height);
-        drawLens(context, grid, width, height, x, y, p, color);
+        drawLens(context, grid, x, y, p, color);
     };
 
     const still = () => {
